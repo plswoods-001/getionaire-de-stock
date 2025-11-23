@@ -1,0 +1,233 @@
+/* Importation d'une police Google Fonts pour un look moderne */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Définition des variables de couleurs pour une gestion facile */
+    --primary-color: #4A90E2; /* Bleu vif pour les accents */
+    --secondary-color: #50E3C2; /* Vert d'eau pour les actions positives */
+    --accent-color: #F8E71C; /* Jaune pour l'ajout/alerte */
+    --danger-color: #D0021B; /* Rouge pour les alertes */
+    --text-color: #333333;
+    --light-text-color: #666666;
+    --bg-color: #f7f9fc; /* Arrière-plan clair */
+    --card-bg: #ffffff; /* Fond des blocs */
+    --border-color: #e0e6ed;
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-heavy);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+h2 {
+    color: var(--text-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+/* --- Séparateur --- */
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 40px 0;
+}
+
+/* --- Sections de formulaire et tableau --- */
+.form-section {
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 30px;
+    background-color: #fcfdff;
+    box-shadow: var(--shadow-light);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.form-group label {
+    font-weight: 500;
+    min-width: 150px;
+    color: var(--light-text-color);
+}
+/* SUITE DU CODE DEPUIS LA PARTIE 1 */
+
+input[type="text"],
+input[type="number"],
+select {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    flex-grow: 1;
+    font-size: 1em;
+    color: var(--text-color);
+    background-color: #ffffff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    outline: none;
+}
+
+.radio-group {
+    gap: 30px;
+}
+
+.radio-group label {
+    font-weight: normal;
+    min-width: unset;
+}
+
+/* --- Boutons --- */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.create-btn {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+.create-btn:hover {
+    background-color: #f5d800;
+}
+
+.move-btn {
+    background-color: var(--secondary-color);
+}
+
+.move-btn:hover {
+    background-color: #45c4a7;
+}
+
+/* --- États désactivés --- */
+button:disabled, select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* --- Tableau --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 25px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+th, td {
+    padding: 15px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+}
+
+th:last-child, td:last-child {
+    border-right: none;
+}
+
+thead th {
+    background-color: var(--primary-color);
+    color: white;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+thead tr:first-child th:first-child {
+    border-top-left-radius: 8px;
+}
+thead tr:first-child th:last-child {
+    border-top-right-radius: 8px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fcfdff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Styles conditionnels pour le stock --- */
+td:last-child {
+    font-weight: 600;
+}
+
+.stock-ok {
+    color: var(--secondary-color);
+}
+
+/* Pour les stocks faibles */
+.stock-alert {
+    background-color: #ffefe1;
+    color: #cc8400;
+}
+
+/* Pour les stocks négatifs */
+.stock-negative {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Message quand aucun produit n'est ajouté */
+tbody tr td[colspan="6"] {
+    font-style: italic;
+    color: var(--light-text-color);
+    padding: 25px;
+}
